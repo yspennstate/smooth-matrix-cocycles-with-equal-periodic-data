@@ -1,0 +1,477 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,longtable,tikz}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks,hyperfootnotes=false]{hyperref}
+\usepackage[nameinlink]{cleveref}
+\hypersetup{pdftitle={Smooth matrix cocycles with equal periodic data are cohomologous},pdfauthor={Joshua Paik and Yitzchak Shmalo},pdfsubject={Linear cocycles over Anosov diffeomorphisms}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{remark}{Remark}{Remarks}
+\crefname{section}{Section}{Sections}
+\crefname{figure}{Figure}{Figures}
+\crefformat{equation}{(#2#1#3)}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\GL}{\mathrm{GL}(d,\RR)}
+\newcommand{\Mat}{\mathrm{Mat}_d(\RR)}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\spn}{span}
+\setlength{\emergencystretch}{1.5em}
+\title{Smooth matrix cocycles with equal periodic data\\ are cohomologous}
+\author{Joshua Paik\thanks{Independent researcher.} \and Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{20 December 2026}
+\ifdefined\pdflinkmargin \pdflinkmargin=0pt\fi
+\begin{document}
+\raggedbottom
+\maketitle
+\begin{abstract}
+We prove that two $C^\infty$ matrix cocycles over a topologically mixing $C^\infty$ Anosov diffeomorphism are $C^\infty$ cohomologous if their products along the orbit agree at every periodic point. There is no assumption on the growth of the products. This answers a question of Sadovskaya in the $C^\infty$ class. For each finite $r$ the corresponding statement for $C^r$ maps is false.
+\end{abstract}
+
+\noindent\emph{2020 Mathematics Subject Classification.} Primary 37D20. Secondary 37A20.
+
+\noindent\emph{Keywords.} Linear cocycle, periodic data, cohomology, Anosov diffeomorphism, Liv\v{s}ic theorem.
+
+\section{Introduction}\label{sec:intro}
+
+\phantomsection\label{n:r1}\phantomsection\label{nt:base}Let $f:M\to M$ be a diffeomorphism of a compact manifold without boundary. Write $fx=f(x)$.
+\phantomsection\label{n:r2}\phantomsection\label{nt:product}For a map $A:M\to\GL$ and an integer $n\ge1$ put
+\[
+ A^{(n)}(x)=A(f^{n-1}x)\cdots A(fx)A(x).
+\]
+\phantomsection\label{nt:equal}Two maps $A,B:M\to\GL$ have \emph{equal periodic data} if $A^{(n)}(x)=B^{(n)}(x)$ whenever $n\ge1$ and $f^nx=x$.
+\phantomsection\label{n:r3}\phantomsection\label{nt:transfer}A \emph{transfer} from $A$ to $B$ is a map $U:M\to\GL$ with
+\begin{equation}\label{eq:transfer}
+ U(fx)A(x)=B(x)U(x)\qquad(x\in M).
+\end{equation}
+If a continuous transfer exists, $A$ and $B$ are \emph{continuously cohomologous}. Sadovskaya asks whether equal periodic data imply continuous cohomology when $f$ is hyperbolic \cite[Question 4.5]{survey}.
+
+Liv\v{s}ic proved this for cocycles with values in abelian groups~\cite{livsic}. Parry~\cite{parry} and Schmidt~\cite{schmidt} treated compact groups and cocycles of bounded distortion. Kalinin proved the case in which $B$ is the identity, for H\"older $A$ with no restriction on growth~\cite{kalinin}. For two general cocycles the answer is positive when one of them is fiber bunched. This is due to Sadovskaya \cite[Theorem 2.2]{bunched}, and to Backes~\cite{backes} under a uniform form of the condition. Fiber bunching says that the distortion $\|A^{(n)}\|\,\|(A^{(n)})^{-1}\|$ is dominated by the contraction of $f^n$, raised to the H\"older exponent. It makes the limits of $A^{(n)}(y)^{-1}A^{(n)}(x)$ exist for $x,y$ on one stable leaf, and the transfer is built from these limits.
+
+\phantomsection\label{n:r5}Without fiber bunching the limits need not exist, and for maps of finite smoothness the answer to the question is negative. In earlier work we proved that for every finite $r$ there are $C^r$ maps into \phantomsection\label{nt:sl2}$\mathrm{SL}(2,\RR)$ over a hyperbolic automorphism of the two-torus with equal periodic data and no continuous transfer~\cite{finite}. The growth in those examples increases with $r$, and the construction gives no example with $r=\infty$. That paper asks whether a single pair of $C^\infty$ maps can fail. We prove that it cannot.
+
+\phantomsection\label{nt:anosov}
+\begin{theorem}\label{thm:main}
+Let $f$ be a topologically mixing $C^\infty$ Anosov diffeomorphism of a compact manifold $M$ without boundary. Let $A,B:M\to\GL$ be $C^\infty$ maps with equal periodic data. Then there is a $C^\infty$ transfer $U:M\to\GL$ from $A$ to $B$. If $A$ and $B$ take values in a closed subgroup\phantomsection\label{nt:group} $\Gamma$ of $\GL$, then $U$ can be chosen with values in $\Gamma$.
+\end{theorem}
+
+In words, if two smooth matrix rules have the same effect along every closed orbit, then a smooth change of coordinates at each point turns one rule into the other, step by step. On a connected manifold a topologically transitive Anosov diffeomorphism is topologically mixing \cite[Theorem 18.3.1]{KH}, so there mixing can be replaced by transitivity.
+
+\begin{corollary}\label{cor:conj}
+Let $f$ be as in \cref{thm:main} and let $A,B:M\to\GL$ be $C^\infty$. Suppose\phantomsection\label{nt:phi} there is a $C^\infty$ map $\Phi:M\to\GL$ with $B^{(n)}(x)=\Phi(x)A^{(n)}(x)\Phi(x)^{-1}$ whenever $n\ge1$ and $f^nx=x$. Then there is a $C^\infty$ transfer from $A$ to $B$.
+\end{corollary}
+
+\begin{proof}
+The map $x\mapsto\Phi(fx)A(x)\Phi(x)^{-1}$ has the same periodic data as $B$. Let $U$ be the transfer from this map to $B$ given by \cref{thm:main}. Then $U\Phi$ is a transfer from $A$ to $B$.
+\end{proof}
+
+Conjugacy of the periodic data by matrices that depend on the periodic point with no regularity is not enough, even if these matrices are bounded and $A,B$ are smooth and close to the identity~\cite{gl2}.
+
+\phantomsection\label{n:r4}Two observations replace fiber bunching. The first concerns the matrices $B^{(n)}(y)A^{(n)}(y)^{-1}$, which transport the identity along the orbit of $y$ by the rule $X\mapsto BXA^{-1}$. At a periodic point the return map of this rule fixes every matrix that is reached from the identity along the orbit, whatever it does to other matrices. This gives transfers along the stable and the unstable leaf of one periodic point, and they agree where the leaves cross. They could be unbounded along these dense leaves.
+
+The second observation gives the bound. On a stable plaque, the values of the first transfer at finitely many points are known from a compact piece of the unstable leaf. Those values control a polynomial of any prescribed degree, and the error is governed by a derivative of high order $k$. Under the dynamics this derivative is multiplied by at most $K\theta^k$, where $\theta<1$ is the contraction of the base and $K$ bounds the growth of the matrices in one step. Since $A$ and $B$ are $C^\infty$, we may take $k$ so large that $K\theta^k$ is small. Comparing derivatives of high order with the growth of the matrices is possible only because $k$ is free. A function with $r$ derivatives allows only $k\le r$, and the growth in the examples of~\cite{finite} is too large for that.
+
+\section{The span of the transported identity}\label{sec:span}
+
+\phantomsection\label{nt:space}Let $I$ be the identity matrix and let $E=\Mat\oplus\Mat$ with its Euclidean norm $|\cdot|$. Operator norms are written $\|\cdot\|$. Put $e=(I,I)$.
+\phantomsection\label{nt:T}Define invertible linear maps $T(x):E\to E$ by
+\[
+ T(x)(X,Y)=\bigl(B(x)XA(x)^{-1},\,A(x)YB(x)^{-1}\bigr).
+\]
+They map a pair of mutually inverse matrices to such a pair. A $C^\infty$ map $v=(U,U^{-1})$ with
+\begin{equation}\label{eq:v}
+ v(fx)=T(x)v(x)
+\end{equation}
+is the same thing as a $C^\infty$ transfer $U$. Keeping the inverse in the second component prevents a limit of transfers from becoming singular.
+
+\phantomsection\label{n:r6}\phantomsection\label{nt:Tn}Let $T_n(x)=T(f^{n-1}x)\cdots T(x)$ for $n\ge1$, let $T_0(x)$ be the identity, and let $T_{-n}(x)=T_n(f^{-n}x)^{-1}$. Then $T_{i+j}(x)=T_i(f^jx)T_j(x)$ for all integers $i,j$.
+\phantomsection\label{nt:ej}Set
+\[
+ e_j(x)=T_j(f^{-j}x)e,\qquad V_x=\spn\{e_j(x):j\in\mathbb Z\}\subset E .
+\]
+Thus $e_0(x)=e$. Since $T(x)e_j(x)=e_{j+1}(fx)$, we have $T(x)V_x=V_{fx}$.
+
+\begin{lemma}\label{lem:fixed}
+If $n\ge1$ and $f^nx=x$, then $T_n(x)$ is the identity on $V_x$.
+\end{lemma}
+
+\begin{proof}
+Let $j\in\mathbb Z$ and $y=f^{-j}x$. Then $f^ny=y$, and equality of the periodic data at $y$ gives $T_n(y)e=e$. Computing $T_{n+j}(y)$ in two ways,
+\[
+ T_n(x)e_j(x)=T_n(f^jy)T_j(y)e=T_j(f^ny)T_n(y)e=T_j(y)e=e_j(x).\qedhere
+\]
+\end{proof}
+
+The proof uses equality of the products at every point of a periodic orbit.
+
+\phantomsection\label{nt:Omega}Let $\Omega$ be the set of $x\in M$ at which $\dim V_x$ has its largest value, and for $x\in\Omega$ let $P_x$ be the orthogonal projection of $E$ onto $V_x$.
+
+\begin{lemma}\label{lem:omega}
+The set $\Omega$ is nonempty, open, dense and invariant under $f$ and $f^{-1}$. The map $x\mapsto P_x$ is $C^\infty$ on $\Omega$.
+\end{lemma}
+
+\begin{proof}
+Invariance follows from $T(x)V_x=V_{fx}$. At a point of $\Omega$ some finite set of the vectors $e_j$ is a basis of $V_x$. These vectors depend smoothly on the point and remain independent nearby. By maximality they span $V_y$ for all $y$ near $x$. This shows that $\Omega$ is open and that $P$ is smooth on it. A nonempty open invariant set is dense because $f$ is topologically mixing.
+\end{proof}
+
+The projections $P_x$ need not extend continuously to $M$. They are used only on compact subsets of $\Omega$.
+
+
+\begin{remark}\label{rem:drop}
+The dimension of $V_x$ can drop even when $A$ is constant. \phantomsection\label{n:r7}On the torus $\RR^2/\mathbb Z^2$ take $f(x_1,x_2)=(2x_1+x_2,x_1+x_2)$, the function $\varphi(x)=\sin2\pi x_1$ and a matrix $J\neq0$ with $J^2=0$. Let $A=I$ and $B(x)=I+(\varphi(fx)-\varphi(x))J$. Then $U=I+\varphi J$ is a transfer, all periodic products are $I$, and
+\[
+ e_j(x)=e+\bigl(\varphi(x)-\varphi(f^{-j}x)\bigr)(J,-J).
+\]
+At the fixed point $0$ the span $V_0$ is a line. On the orbit $\{(\frac15,\frac25),(\frac45,\frac35)\}$ of period two, $\varphi$ takes values of opposite sign and the span is a plane.
+\end{remark}
+
+\section{Transfers along two leaves}\label{sec:leaves}
+
+\subsection{The base}\label{sec:base}
+\phantomsection\label{nt:leaves}Fix a Riemannian metric on $M$ with distance $\dist$. Let $TM=E^s\oplus E^u$ be the Anosov splitting, with $E^s$ uniformly contracted by $f$ and $E^u$ by $f^{-1}$. Let $W^s(x),W^u(x)$ be the stable and unstable leaves. We use the following standard facts \cite[Chapter 6]{KH}, \cite{HPS}. The leaves are $C^\infty$, with uniform bounds in each $C^k$ on pieces of a fixed size, and these pieces, the \emph{plaques}, vary continuously in $C^k$ with their centers. Small stable and unstable plaques with nearby centers meet in exactly one point, which depends continuously on the centers. Periodic points are dense. Finally, we use the closing lemma \cite[Theorem 6.4.15]{KH}: for a power $g$ of $f$ there is a constant $C$ such that, if $\dist(y,g^ny)$ is small enough, then there is $z$ with $g^nz=z$ and
+\begin{equation}\label{eq:closing}
+ \dist(g^iy,g^iz)\le C\dist(y,g^ny)\qquad(0\le i\le n).
+\end{equation}
+
+\phantomsection\label{nt:q}Choose a periodic point $q\in\Omega$ and a multiple $p\ge1$ of its period, to be fixed in a moment. Put
+\[
+ g=f^p,\qquad S(x)=T_p(x),\qquad S_n(x)=T_{pn}(x)\quad(n\in\mathbb Z).
+\]
+Then $gq=q$, and $S(q)$ is the identity on $V_q$ by \cref{lem:fixed}. Since $\Omega$ is open and invariant, it contains $W^s(q)$ and $W^u(q)$.
+
+\phantomsection\label{nt:chart}Let $a=\dim E^s$ and let $\mathbb B_r$ be the closed ball of radius $r$ about $0$ in $\RR^a$. Given $x\in M$ and an orthonormal frame of $E^s(x)$, let $\psi_x:\mathbb B_\rho\to W^s(x)$ be the chart of the stable plaque at $x$ for which the orthogonal projection of $\exp_x^{-1}\psi_x(z)$ to $E^s(x)$ has coordinates $z$ in the frame. Here $\rho\in(0,1]$ is small and does not depend on $x$. Then $\psi_x(0)=x$, and all derivatives of $\psi_x$ are bounded uniformly in $x$ and the frame. The frame is omitted from the notation because all estimates are uniform in it.
+\phantomsection\label{nt:theta}We choose first $p$ large and then $\rho$ small, so that for some $\theta<1$ and all $x$ the map $G_x=\psi_{gx}^{-1}\circ g\circ\psi_x$ is defined on $\mathbb B_\rho$ and satisfies
+\begin{equation}\label{eq:G}
+ G_x(0)=0,\qquad \sup_{\mathbb B_\rho}\|DG_x\|\le\theta .
+\end{equation}
+In particular $G_x(\mathbb B_r)\subset\mathbb B_r$ for $r\le\rho$. For each order the derivatives of $G_x$ are bounded uniformly in $x$. We arrange the same for $g^{-1}$ on unstable plaques, with the same $\theta$ and $\rho$.
+
+\begin{lemma}\label{lem:dense}
+The leaves $W^s(q)$ and $W^u(q)$ are dense in $M$. The set\phantomsection\label{nt:Lambda} $\Lambda=W^s(q)\cap W^u(q)$ is dense in $M$, and dense in each of the two leaves for the topology of the leaf.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{nt:O}Let $O$ be open and let $O'$ be a ball whose closure lies in $O$. By mixing, for all large $n$ there is $y$ close to $q$ with $g^ny\in O'$. Let $y'$ be the point where the stable plaque of $y$ meets the unstable plaque of $q$. Then $\dist(g^ny,g^ny')\to0$ uniformly as $n\to\infty$, so $g^ny'\in O\cap W^u(q)$ for large $n$. The argument for $W^s(q)$ is the same with time reversed. Since $W^u(q)$ is dense, its plaques cross every plaque of $W^s(q)$ near each of its points, and conversely. This gives the statements about $\Lambda$.
+\end{proof}
+
+\subsection{Two limits}\label{sec:limits}
+\begin{lemma}\label{lem:limits}
+The limits\phantomsection\label{nt:vs}
+\[
+ v^s(x)=\lim_{n\to\infty}S_n(x)^{-1}e\quad(x\in W^s(q)),\qquad
+ v^u(x)=\lim_{n\to\infty}S_n(g^{-n}x)e\quad(x\in W^u(q))
+\]
+exist and are $C^\infty$ along the leaves. Each is a pair of mutually inverse matrices and lies in $V_x$. On its leaf, each satisfies $v(gx)=S(x)v(x)$.
+\end{lemma}
+
+\begin{proof}
+We treat $v^s$. The other case is the same with $g^{-1}$ in place of $g$. On $\Omega$ define\phantomsection\label{nt:R}
+\[
+ R(x)=S(x)^{-1}P_{gx}.
+\]
+It is smooth, it agrees with $S(x)^{-1}$ on $V_{gx}$, and $R(q)=P_q$ has norm one. Fix $\eta>1$ with $\eta\theta<1$. Choose a closed ball about $0$ in $\mathbb B_\rho$ whose image under $\psi_q$ is a plaque in $\Omega$ on which $\|R\|\le\eta$. By \cref{eq:G} its forward images under $g$ stay in it. Since $e\in V_x$ for every $x$, on this plaque
+\begin{equation}\label{eq:diff}
+ S_{n+1}(x)^{-1}e-S_n(x)^{-1}e=R(x)R(gx)\cdots R(g^{n-1}x)\bigl[R(g^nx)e-e\bigr].
+\end{equation}
+
+Let $j\ge1$. \phantomsection\label{nt:Dj}The derivatives of order $j$ of $g^n$ on the plaque, in the chart $\psi_q$, are at most $C_j\theta^n$. For $j=1$ this is \cref{eq:G}. For $j>1$ differentiate $G_q\circ G_q^n$. One term is $DG_q$ applied to the derivative of order $j$ of $G_q^n$, and every other term contains at least two lower derivatives of $G_q^n$, hence is $O(\theta^{2n})$. The bound follows by induction on $j$ and summation over $n$.
+
+The bracket in \cref{eq:diff} vanishes at $q$, so it and its derivatives up to any order $k$ are $O(\theta^n)$. When \cref{eq:diff} is differentiated at most $k$ times, at most $k$ of the factors outside the bracket are differentiated, and these are bounded. The others have norm at most $\eta$. The difference is therefore at most $C_k(n+1)^k(\eta\theta)^n$ in $C^k$. This is summable, so the limit exists and is $C^\infty$ on the plaque.
+
+Every point of $W^s(q)$ enters the plaque under iteration of $g$. Since
+\[
+ S_{m+n}(x)^{-1}e=S_m(x)^{-1}S_n(g^mx)^{-1}e,
+\]
+the limit exists and is smooth on the whole leaf and satisfies $v^s(gx)=S(x)v^s(x)$. The vectors $S_n(x)^{-1}e$ lie in $V_x$ and are pairs of mutually inverse matrices. Both conditions are closed.
+\end{proof}
+
+\begin{lemma}\label{lem:agree}
+We have $v^s=v^u$ on $\Lambda$.
+\end{lemma}
+
+\begin{proof}
+Let $x\in\Lambda$. The orbit of $x$ under $g$ together with $q$ is a compact subset of $\Omega$. \phantomsection\label{nt:zn}The constants $C_x$ below depend on $x$. We have $\dist(g^{\pm n}x,q)\le C_x\theta^n$ for $n\ge0$. By \cref{eq:closing}, applied to the orbit segment from $g^{-n}x$ to $g^nx$, for large $n$ there is $z_n$ with $g^{2n}z_n=z_n$ and
+\[
+ \dist(g^iz_n,g^{i-n}x)\le C_x\theta^n\qquad(0\le i\le2n).
+\]
+Equality of the periodic data at $z_n$ gives $S_{2n}(z_n)e=e$, that is,
+\begin{equation}\label{eq:halves}
+ S_n(z_n)e=S_n(g^nz_n)^{-1}e .
+\end{equation}
+
+Compare the right side with $S_n(x)^{-1}e$. Both are products of $n$ factors $R$ applied to $e$, taken along the second half of the orbit of $z_n$ and along $x,gx,\dots,g^nx$. Corresponding factors differ by at most $C_x\theta^n$, because $R$ is smooth near the compact set above. All factors have norm at most $\eta$ except for a number of them that depends on $x$ but not on $n$, since $g^ix\to q$. Replacing one factor at a time shows that the two products differ by at most $C_xn\eta^n\theta^n$, which tends to zero. See \cref{fig:closing}. The left side of \cref{eq:halves} is compared with $S_n(g^{-n}x)e$ in the same way, with the factors $S(y)P_y$. Letting $n\to\infty$ in \cref{eq:halves} gives $v^u(x)=v^s(x)$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\draw[thick](0,0)..controls(2,.1)and(4,-.1)..(6.6,.15);
+\draw[thick](0,0)..controls(.05,1.2)and(-.1,2)..(.05,2.9);
+\draw[thick](.05,2.9)..controls(.2,3.7)and(4.6,3.6)..(4.75,2.4)..controls(4.8,1.5)and(4.7,.6)..(4.72,-.7);
+\fill(0,0)circle(2pt)node[below left]{$q$};
+\fill(4.73,.03)circle(2pt)node[below right]{$x$};
+\fill(2.36,.03)circle(1.4pt)node[below]{$gx$};
+\fill(1.18,.02)circle(1.4pt)node[below]{$g^2x$};
+\fill(0,1.25)circle(1.4pt)node[left]{$g^{-2}x$};
+\fill(.03,2.5)circle(1.4pt)node[left]{$g^{-1}x$};
+\node at(6.95,.15){$W^s(q)$};
+\node at(3.3,3.75){$W^u(q)$};
+\draw[dashed,->](.22,.25)..controls(.3,1.3)and(.2,2)..(.35,2.7)..controls(.7,3.2)and(4.2,3.3)..(4.45,2.3)..controls(4.5,1.6)and(4.5,.9)..(4.5,.4);
+\draw[dashed](4.45,.25)--(.3,.22);
+\node at(2.4,1.6){closed orbit of $z_n$};
+\end{tikzpicture}
+\caption{A crossing $x$ of the two leaves of $q$. The limit $v^u(x)$ is transported from $q$ along the unstable leaf, and $v^s(x)$ is transported back along the stable leaf. The nearby closed orbit returns $e$ to itself, so the two transports agree at its middle point.}
+\label{fig:closing}
+\end{figure}
+
+\section{Uniform bounds}\label{sec:bounds}
+
+The functions $v^s$ and $v^u$ live on dense leaves, and so far nothing bounds them there.
+
+\begin{lemma}\label{lem:samples}
+Let $k\ge1$. There are an integer $b$ and disjoint closed balls $Q_1,\dots,Q_b$ in the interior of $\mathbb B_1$ with the following two properties.
+\begin{enumerate}
+\item \phantomsection\label{n:r10}For every choice of $y_i\in Q_i$ and every polynomial $\pi$ on $\RR^a$ of degree less than $k$, with values in $E$,
+\[
+ \sup_{\mathbb B_1}|\pi|\le C_k\max_i|\pi(y_i)| .
+\]
+\item For every $r\in(0,\rho]$ there is a subset\phantomsection\label{nt:Yr} $Y_r$ of $W^u(q)$, compact in the topology of the leaf, such that, for every $x\in M$, every frame at $x$ and every $i$, some $y_i\in Q_i$ satisfies $\psi_x(ry_i)\in Y_r$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{n:r9}Let $b$ be the dimension of the space of real polynomials on $\RR^a$ of degree less than $k$. A polynomial vanishing on the interior of $\mathbb B_1$ is zero, so the evaluations at interior points span the dual space. Choose $b$ points whose evaluations form a basis. By continuity and compactness, small closed balls $Q_i$ about these points have the first property.
+
+For the second property, shown in \cref{fig:samples}, fix $r$, a center $x_0$ with a frame, and $i$. By \cref{lem:dense} there is a point $y$ of $W^u(q)$ as close as we like to the image under $\psi_{x_0}$ of $r$ times the center of $Q_i$. A small closed unstable plaque at $y$ then crosses the stable plaque of $x_0$ at a point $\psi_{x_0}(ry_i)$ with $y_i$ in the interior of $Q_i$. The same unstable plaque works for all centers and frames near the given one, since the crossing varies continuously. The space of orthonormal frames of $E^s$ is compact, so finitely many unstable plaques suffice for all $x$, all frames and all $i$. Let $Y_r$ be their union.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\draw[fill=black!5](0,0)ellipse(3.4 and 1.5);
+\foreach\x/\y in{-2.1/-.45,0/-.95,2.1/-.45,-1.1/.35,1.1/.35,0/1.05}{\draw[fill=white](\x,\y)ellipse(.42 and .2);}
+\foreach\x/\y in{-2.2/-.4,.12/-1,2/-.5,-1/.4,1.22/.3,-.1/1.1}{
+\draw[thick](\x,\y)--(\x+.12,\y+1.05);
+\draw[thick,dotted](\x,\y)--(\x-.09,\y-.75);
+\fill(\x,\y)circle(1.7pt);}
+\node at(4.55,-.6){stable plaque};
+\node at(4.4,-1.05){$\psi_x(\mathbb B_r)$};
+\node at(4,1.35){pieces of $Y_r\subset W^u(q)$};
+\end{tikzpicture}
+\caption{Six windows for $a=2$ and $k=3$. Each contains a crossing with a fixed compact part of the unstable leaf of $q$, where $v^u$ is bounded. Six such values determine a quadratic polynomial on the plaque.}
+\label{fig:samples}
+\end{figure}
+
+\phantomsection\label{n:r11}\phantomsection\label{nt:Nk}For $x\in W^s(q)$ and a frame at $x$ let $u_x=v^s\circ\psi_x$, and for $k\ge1$ and $0<r\le\rho$ put
+\[
+ N(x)=N_{k,r}(x)=\sup\bigl\{\|D^ku_x(z)\|:z\in\mathbb B_r\bigr\},
+\]
+where the supremum is also taken over the orthonormal frames of $E^s(x)$, on which $u_x$ depends through $\psi_x$. This is finite for each $x$, because $v^s$ is smooth along the leaf and the frames form a compact set. Constants written $C_k$ depend only on $k$ and on $f,A,B,q,p,\rho$, and may change from line to line. Constants written $C_{k,r}$ depend on $r$ as well.
+
+\begin{lemma}\label{lem:interp}
+For $0\le j<k$, $0<r\le\rho$ and $x\in W^s(q)$,
+\begin{equation}\label{eq:interp}
+ \sup_{\mathbb B_r}\|D^ju_x\|\le C_{k,r}+C_kr^{k-j}N(x).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\pi$ be the Taylor polynomial of degree $k-1$ at $0$ of the function $z\mapsto u_x(rz)$ on $\mathbb B_1$. By Taylor's formula, this function and $\pi$ differ by at most $C_kr^kN(x)$ on $\mathbb B_1$, together with their derivatives of order less than $k$. Take $y_i$ as in \cref{lem:samples}. The point $\psi_x(ry_i)$ lies on $W^s(q)$, because $x$ does, and on $Y_r\subset W^u(q)$. By \cref{lem:agree},
+\[
+ |u_x(ry_i)|=|v^u(\psi_x(ry_i))|\le\sup_{Y_r}|v^u| .
+\]
+Hence $|\pi(y_i)|\le\sup_{Y_r}|v^u|+C_kr^kN(x)$ for all $i$, and \cref{lem:samples} bounds $\pi$ and its derivatives on $\mathbb B_1$ by $C_k$ times the same quantity. The derivative of order $j$ of $z\mapsto u_x(rz)$ is $r^j$ times that of $u_x$. Dividing by $r^j$ gives \cref{eq:interp}.
+\end{proof}
+
+\begin{lemma}\label{lem:bounds}
+For every integer $k_0\ge1$ there is $r>0$ such that the derivatives of $v^s\circ\psi_x$ up to order $k_0$ are bounded on $\mathbb B_r$, uniformly over $x\in W^s(q)$ and the frames at $x$. The same holds for $v^u$ on the unstable plaques centered on $W^u(q)$.
+\end{lemma}
+
+\begin{proof}
+Let\phantomsection\label{nt:K} $K=\sup_{x\in M}\|S(x)^{-1}\|$ and $L_x=S(\psi_x(\cdot))^{-1}$. From $v^s(gx)=S(x)v^s(x)$ we get
+\begin{equation}\label{eq:func}
+ u_x(z)=L_x(z)\,u_{gx}(G_x(z))\qquad(x\in W^s(q),\ z\in\mathbb B_\rho).
+\end{equation}
+For each order the derivatives of $L_x$ and $G_x$ are bounded uniformly in $x\in M$. Differentiate \cref{eq:func} $k$ times. The only term containing $D^ku_{gx}$ is
+\[
+ L_x(z)\,D^ku_{gx}(G_x(z))[DG_x(z)\,\cdot,\dots,DG_x(z)\,\cdot],
+\]
+and it occurs with coefficient one. By \cref{eq:G}, for $r\le\rho$,
+\begin{equation}\label{eq:rec}
+ N(x)\le K\theta^kN(gx)+C_k\sum_{j=0}^{k-1}\sup_{\mathbb B_r}\|D^ju_{gx}\| .
+\end{equation}
+This holds for every frame at $x$ and every frame at $gx$. Here $C_k$ does not depend on $r$. Choose $k\ge k_0$ with $K\theta^k\le\frac14$. Insert \cref{eq:interp} for $gx$ in \cref{eq:rec}. Since $r\le1$, the sum contributes at most $C_{k,r}+C_krN(gx)$. Choose now $r\le\rho/4$ with $C_kr\le\frac14$. Then
+\[
+ N(x)\le C_{k,r}+\tfrac12N(gx),\qquad\text{so}\qquad N(x)\le2C_{k,r}+2^{-n}N(g^nx)\quad(n\ge1).
+\]
+For fixed $x$ the points $g^nx$ converge to $q$ in the leaf $W^s(q)$, and for large $n$ the plaque $\psi_{g^nx}(\mathbb B_r)$ lies in $\psi_q(\mathbb B_\rho)$. There $v^s$ is smooth, so $N(g^nx)$ is bounded as $n\to\infty$. Therefore $N(x)\le2C_{k,r}$ for all $x\in W^s(q)$, and \cref{eq:interp} bounds the lower derivatives. For $v^u$ exchange the two leaves and replace $g$ by $g^{-1}$ and $S(x)^{-1}$ by $S(g^{-1}x)$.
+\end{proof}
+
+\section{Proof of the theorem}\label{sec:proof}
+
+\subsection{Extension to the manifold}\label{sec:extend}
+Let $x,y\in\Lambda$ be close. The stable plaque of $x$ meets the unstable plaque of $y$ at one point $z$, and $z\in\Lambda$. By uniform transversality the distances from $x$ to $z$ and from $z$ to $y$ along the plaques are at most $C\dist(x,y)$. \Cref{lem:bounds} with $k_0=1$ and \cref{lem:agree} give
+\[
+ |v^s(x)-v^s(y)|\le|v^s(x)-v^s(z)|+|v^u(z)-v^u(y)|\le C\dist(x,y).
+\]
+\phantomsection\label{nt:v}Since $\Lambda$ is dense in $M$, there is a unique continuous $v:M\to E$ that agrees with $v^s=v^u$ on $\Lambda$. It agrees with $v^s$ on $W^s(q)$ and with $v^u$ on $W^u(q)$, because $\Lambda$ is dense in both leaves. By continuity $v(gx)=S(x)v(x)$ on $M$, and $v(x)$ is a pair of mutually inverse matrices for every $x$.
+
+\phantomsection\label{n:r12}Let $x\in M$ and $k_0\ge2$, and take $r$ from \cref{lem:bounds}. Choose $x_m\in W^s(q)$ with frames converging to $x$ and a frame at $x$. Then $v^s\circ\psi_{x_m}\to v\circ\psi_x$ uniformly on $\mathbb B_r$, and the derivatives up to order $k_0$ are bounded uniformly in $m$. Hence $v\circ\psi_x$ is $C^{k_0-1}$ on $\mathbb B_r$, with bounds that do not depend on $x$ and with a Lipschitz derivative of order $k_0-1$. The same holds on unstable plaques. Thus $v$ is uniformly $C^{k_0-1+\alpha}$ along two transverse continuous foliations with uniformly smooth leaves, for each $\alpha\in(0,1)$. By Journ\'e's lemma~\cite{journe} $v$ is $C^{k_0-1+\alpha}$ on $M$. Since $k_0$ is arbitrary, $v$ is $C^\infty$.
+
+\subsection{From the iterate to one step}\label{sec:descent}
+The map $v$ satisfies \cref{eq:v} with $g=f^p$ and $T_p$ in place of $f$ and $T$. To obtain \cref{eq:v} itself we use returns whose length is one more than a multiple of $p$.
+
+For $x\in\Omega$ we have $v(x)\in V_x$. This holds on the dense subset $W^u(q)$ of $\Omega$ by \cref{lem:limits}, and it extends to $\Omega$ because $P$ is continuous there. The points $x\in\Omega$ for which $f^nx=x$ for some $n=mp+1$ with $m\ge1$ are dense in $\Omega$. Indeed, by mixing every ball contains points that return to it at all large times, and the closing lemma for $f$ gives a nearby $x$ with $f^nx=x$. For such $x$, \cref{lem:fixed} gives
+\[
+ v(x)=T_n(x)v(x)=T(f^{mp}x)\,T_{mp}(x)v(x)=T(f^{mp}x)\,v(f^{mp}x)=T(f^{-1}x)\,v(f^{-1}x).
+\]
+Both sides are continuous and $\Omega$ is dense, so this identity holds for all $x\in M$. It is \cref{eq:v}. The first component $U$ of $v$ is the required $C^\infty$ transfer.
+
+Suppose that $A$ and $B$ take values in a closed subgroup $\Gamma$ of $\GL$. For $x\in W^u(q)$,
+\[
+ U(x)=\lim_{n\to\infty}B^{(pn)}(g^{-n}x)\,A^{(pn)}(g^{-n}x)^{-1},
+\]
+and this limit is invertible, so $U(x)\in\Gamma$. Since $W^u(q)$ is dense, $U$ is continuous with invertible values and $\Gamma$ is closed in $\GL$, the values of $U$ lie in $\Gamma$. This completes the proof of \cref{thm:main}.\qed
+
+\begin{remark}\label{rem:finite}
+The same proof applies to $C^k$ maps $A,B$ with equal periodic data, for an integer $k\ge1$, if
+\[
+ \theta^k\max\Bigl\{\sup_{x\in M}\|S(x)\|,\ \sup_{x\in M}\|S(x)^{-1}\|\Bigr\}<1,
+\]
+and it gives a Lipschitz transfer. In the proof of \cref{lem:bounds} the numbers $\frac14$ are replaced by half the gap between the left side and one, and \cref{sec:extend} is used only for $k_0=1$. The examples in~\cite{finite} show that for each finite $k$ some restriction on the growth is needed.
+\end{remark}
+
+\section*{Open problems}
+\begin{enumerate}
+\item For $C^r$ maps over a given $f$, which growth of the products is the largest for which equal periodic data still imply continuous cohomology? \Cref{rem:finite} gives a sufficient condition through suprema over $M$ for one iterate, and the examples in~\cite{finite} concern one automorphism.
+\item If $f$, $A$ and $B$ are real analytic, is the transfer real analytic? The radius $r$ in \cref{lem:bounds} depends on the order $k$, and the proof does not control the growth of the constants with $k$.
+\item Does the theorem hold over a locally maximal hyperbolic set, for matrix maps that are smooth on a neighborhood? A stable plaque may meet such a set in a Cantor set. The sample points in \cref{lem:samples} must then lie in that set, and interpolation there depends on its geometry.
+\item Is there an analogue for smooth cocycles with values in the diffeomorphisms of a compact manifold? Backes and Kocsard~\cite{BK} have one for H\"older cocycles under a domination assumption, and Sadovskaya~\cite{diffeo} one from conjugate periodic data under bunching and a mild regularity assumption on the conjugacies. \Cref{lem:omega} uses that the transported vectors span a space of finite dimension.
+\item Suppose that the periodic data are conjugate by matrices that are H\"older continuous at one periodic point. Are $C^\infty$ cocycles then cohomologous? The return maps of $T$ no longer fix a common vector $e$, and \cref{lem:fixed} has no direct replacement. Kalinin and Sadovskaya~\cite{narrow} prove such a result when the periodic data of one cocycle have narrow spectrum.
+\end{enumerate}
+
+\section*{Code and data availability}
+The proofs use no code and no external data. The paper and its source are available at \url{https://github.com/yspennstate/smooth-matrix-cocycles-with-equal-periodic-data}. The work used \href{https://github.com/yspennstate/math-brain-public}{Math Brain}.
+
+\section*{Acknowledgments}
+We thank V.~Sadovskaya for posing the question~\cite{survey}. This work was done with Codex and Claude agents connected to Math Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}. The authors thank the contributors to both.
+
+\section*{Funding}
+Yitzchak Shmalo acknowledges the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, Convex Nexus Capital, the Israel Science Foundation (grants 2258/19 and 4101/25), and Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+Yitzchak Shmalo holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on problems in mathematics. The authors directed the work. Sadovskaya posed the question~\cite{survey}. The theorems for fiber bunched cocycles are due to Sadovskaya~\cite{bunched} and Backes~\cite{backes}, the case in which one cocycle is the identity is due to Kalinin~\cite{kalinin}, and the regularity lemma is due to Journ\'e~\cite{journe}. What is new here is the theorem for $C^\infty$ cocycles without a condition on growth. OpenAI Codex agents found the proof, by the span of the transported identity and the interpolation from a fixed compact part of the opposite leaf, and checked it. An Anthropic Claude agent (Claude Opus 5.5) checked each step of the proof, added the statement for closed subgroups, \cref{cor:conj} and the open problems, compared the result with the literature and wrote the text. No proof assistant was used, and no computation enters the proof. The authors directed and authorized the release of this paper, stand behind every mathematical claim, citation and any remaining error, and assume full scholarly responsibility.
+
+\begin{thebibliography}{99}
+\bibitem{backes} L.~Backes, \href{https://doi.org/10.1007/s00574-015-0089-7}{\emph{Rigidity of fiber bunched cocycles}}, Bull.\ Braz.\ Math.\ Soc.\ (N.S.) \textbf{46} (2015), 163--179. arXiv:1308.6539.
+\bibitem{BK} L.~Backes and A.~Kocsard, \href{https://doi.org/10.1017/etds.2014.149}{\emph{Cohomology of dominated diffeomorphism-valued cocycles over hyperbolic systems}}, Ergodic Theory Dynam.\ Systems \textbf{36} (2016), 1703--1722. arXiv:1408.3085.
+\bibitem{HPS} M.~W.~Hirsch, C.~C.~Pugh and M.~Shub, \href{https://doi.org/10.1007/bfb0092042}{\emph{Invariant manifolds}}, Lecture Notes in Mathematics 583, Springer, 1977.
+\bibitem{journe} J.-L.~Journ\'e, \href{https://doi.org/10.4171/rmi/69}{\emph{A regularity lemma for functions of several variables}}, Rev.\ Mat.\ Iberoam.\ \textbf{4} (1988), 187--193.
+\bibitem{kalinin} B.~Kalinin, \href{https://doi.org/10.4007/annals.2011.173.2.11}{\emph{Liv\v{s}ic theorem for matrix cocycles}}, Ann.\ of Math.\ (2) \textbf{173} (2011), 1025--1042.
+\bibitem{narrow} B.~Kalinin and V.~Sadovskaya, \href{https://arxiv.org/abs/2604.13401}{\emph{Periodic data rigidity for cocycles and hyperbolic automorphisms}}, arXiv:2604.13401, 2026.
+\bibitem{KH} A.~Katok and B.~Hasselblatt, \href{https://doi.org/10.1017/cbo9780511809187}{\emph{Introduction to the modern theory of dynamical systems}}, Cambridge University Press, 1995.
+\bibitem{livsic} A.~N.~Liv\v{s}ic, \href{https://doi.org/10.1070/im1972v006n06abeh001919}{\emph{Cohomology of dynamical systems}}, Math.\ USSR Izv.\ \textbf{6} (1972), 1278--1301.
+\bibitem{finite} J.~Paik and Y.~Shmalo, \href{https://doi.org/10.5281/zenodo.25408391}{\emph{Equal periodic data without continuous cohomology}}, 2026. The question about a single smooth pair is in the section Open problems of the \href{https://github.com/yspennstate/equal-periodic-data-without-continuous-cohomology/tree/main/editions/v2}{second edition}.
+\bibitem{parry} W.~Parry, \href{https://doi.org/10.1017/s0143385799146789}{\emph{The Liv\v{s}ic periodic point theorem for non-abelian cocycles}}, Ergodic Theory Dynam.\ Systems \textbf{19} (1999), 687--701.
+\bibitem{gl2} V.~Sadovskaya, \href{https://doi.org/10.3934/dcds.2013.33.2085}{\emph{Cohomology of $GL(2,\mathbb R)$-valued cocycles over hyperbolic systems}}, Discrete Contin.\ Dyn.\ Syst.\ \textbf{33} (2013), 2085--2104.
+\bibitem{bunched} V.~Sadovskaya, \href{https://doi.org/10.1017/etds.2014.43}{\emph{Cohomology of fiber bunched cocycles over hyperbolic systems}}, Ergodic Theory Dynam.\ Systems \textbf{35} (2015), 2669--2688. arXiv:1307.3196.
+\bibitem{survey} V.~Sadovskaya, \href{https://doi.org/10.1017/9781009278898.013}{\emph{Linear cocycles over hyperbolic systems}}, in \emph{A vision for dynamics in the 21st century}, Cambridge University Press, 2024, 384--434. Question 4.5 is on page 9 of the \href{https://vsadovskaya.github.io/Papers/bookchapter.pdf}{author's copy}.
+\bibitem{diffeo} V.~Sadovskaya, \href{https://arxiv.org/abs/2610.35460}{\emph{Periodic data conjugacy for diffeomorphism cocycles}}, arXiv:2610.35460, 2026.
+\bibitem{schmidt} K.~Schmidt, \href{https://doi.org/10.1017/s0143385799146790}{\emph{Remarks on Liv\v{s}ic' theory for nonabelian cocycles}}, Ergodic Theory Dynam.\ Systems \textbf{19} (1999), 703--721.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, software repository, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}. The source is available at \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain}, software repository, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{tab:notation}
+\begingroup
+\setlength{\tabcolsep}{3.6pt}
+\renewcommand{\arraystretch}{1.15}
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.215\linewidth}>{\raggedright\arraybackslash}p{.55\linewidth}l@{}}
+\hline
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section and page} \\
+\hline
+\endfirsthead
+\multicolumn{3}{@{}l}{\textbf{Table of notation} (continued)}\\[3pt]
+\hline
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section and page} \\
+\hline
+\endhead
+\hline
+\endfoot
+$M, f, fx, f^n$ & Closed manifold, Anosov diffeomorphism, image of $x$ and iterate. & \mbox{\hyperref[sec:intro]{\S\,\ref*{sec:intro}}\quad\hyperref[n:r1]{p.\,\pageref*{n:r1}}} \\
+$f^{-1}, f^{-j}$ & Inverse map and its iterates. & \mbox{\hyperref[sec:intro]{\S\,\ref*{sec:intro}}\quad\hyperref[nt:base]{p.\,\pageref*{nt:base}}} \\
+$n$ & Number of steps, an integer. & \mbox{\hyperref[sec:intro]{\S\,\ref*{sec:intro}}\quad\hyperref[nt:product]{p.\,\pageref*{nt:product}}} \\
+$d, \RR, \GL$ & Matrix size, the real numbers and the invertible real $d\times d$ matrices. & \mbox{\hyperref[sec:intro]{\S\,\ref*{sec:intro}}\quad\hyperref[n:r2]{p.\,\pageref*{n:r2}}} \\
+$A, B$ & The two matrix maps. & \mbox{\hyperref[sec:intro]{\S\,\ref*{sec:intro}}\quad\hyperref[n:r3]{p.\,\pageref*{n:r3}}} \\
+$A^{(n)}, B^{(n)}$ & Ordered products over $n$ steps. & \mbox{\hyperref[sec:intro]{\S\,\ref*{sec:intro}}\quad\hyperref[n:r4]{p.\,\pageref*{n:r4}}} \\
+Equal periodic data & Equal products at every periodic starting point. & \mbox{\hyperref[sec:intro]{\S\,\ref*{sec:intro}}\quad\hyperref[nt:equal]{p.\,\pageref*{nt:equal}}} \\
+$U$ & Transfer from $A$ to $B$, see (\ref*{eq:transfer}). & \mbox{\hyperref[sec:intro]{\S\,\ref*{sec:intro}}\quad\hyperref[nt:transfer]{p.\,\pageref*{nt:transfer}}} \\
+Cohomologous & Joined by a transfer. & \mbox{\hyperref[sec:intro]{\S\,\ref*{sec:intro}}\quad\hyperref[nt:transfer]{p.\,\pageref*{nt:transfer}}} \\
+$C^r, C^\infty$ & Order $r$ of smoothness, meaning that many continuous derivatives, smoothness. & \mbox{\hyperref[sec:intro]{\S\,\ref*{sec:intro}}\quad\hyperref[n:r5]{p.\,\pageref*{n:r5}}} \\
+Anosov, mixing & Uniform hyperbolic splitting. Open sets meet all late images of open sets. & \mbox{\hyperref[sec:intro]{\S\,\ref*{sec:intro}}\quad\hyperref[nt:anosov]{p.\,\pageref*{nt:anosov}}} \\
+$\Gamma$ & Closed subgroup of $\GL$. & \mbox{\hyperref[sec:intro]{\S\,\ref*{sec:intro}}\quad\hyperref[nt:group]{p.\,\pageref*{nt:group}}} \\
+$\Phi$ & Smooth map conjugating the periodic data in Corollary \ref*{cor:conj}. & \mbox{\hyperref[sec:intro]{\S\,\ref*{sec:intro}}\quad\hyperref[nt:phi]{p.\,\pageref*{nt:phi}}} \\
+$\mathrm{SL}(2,\RR)$ & Real $2\times2$ matrices of determinant one. & \mbox{\hyperref[sec:intro]{\S\,\ref*{sec:intro}}\quad\hyperref[nt:sl2]{p.\,\pageref*{nt:sl2}}} \\
+$\mathbb Z$ & The integers. & \mbox{\hyperref[sec:span]{\S\,\ref*{sec:span}}\quad\hyperref[nt:ej]{p.\,\pageref*{nt:ej}}} \\
+$C_j$ & Constants bounding the derivatives of order $j$ of $g^n$ on a plaque. & \mbox{\hyperref[sec:leaves]{\S\,\ref*{sec:leaves}}\quad\hyperref[nt:Dj]{p.\,\pageref*{nt:Dj}}} \\
+$C_x$ & Constants that depend on the point $x$. & \mbox{\hyperref[sec:leaves]{\S\,\ref*{sec:leaves}}\quad\hyperref[nt:zn]{p.\,\pageref*{nt:zn}}} \\
+$z_n$ & Periodic points that follow the orbit of $x$. & \mbox{\hyperref[sec:leaves]{\S\,\ref*{sec:leaves}}\quad\hyperref[nt:zn]{p.\,\pageref*{nt:zn}}} \\
+$I, \Mat$ & Identity matrix and the space of real $d\times d$ matrices. & \mbox{\hyperref[sec:span]{\S\,\ref*{sec:span}}\quad\hyperref[nt:space]{p.\,\pageref*{nt:space}}} \\
+$E, e$ & Space of pairs of matrices and the pair $(I,I)$. & \mbox{\hyperref[sec:span]{\S\,\ref*{sec:span}}\quad\hyperref[nt:space]{p.\,\pageref*{nt:space}}} \\
+$|\cdot|, \|\cdot\|$ & Euclidean norm and operator norm. & \mbox{\hyperref[sec:span]{\S\,\ref*{sec:span}}\quad\hyperref[nt:space]{p.\,\pageref*{nt:space}}} \\
+$T_0, \spn$ & Identity map of $E$ and linear span. & \mbox{\hyperref[sec:span]{\S\,\ref*{sec:span}}\quad\hyperref[n:r6]{p.\,\pageref*{n:r6}}} \\
+$X, Y$ & The two matrices of a pair in $E$. & \mbox{\hyperref[sec:span]{\S\,\ref*{sec:span}}\quad\hyperref[nt:T]{p.\,\pageref*{nt:T}}} \\
+$T(x)$ & Action of one step on pairs of matrices. & \mbox{\hyperref[sec:span]{\S\,\ref*{sec:span}}\quad\hyperref[nt:T]{p.\,\pageref*{nt:T}}} \\
+$T_n(x), T_{-n}(x)$ & Product of $n$ steps of $T$, for any integer $n$. & \mbox{\hyperref[sec:span]{\S\,\ref*{sec:span}}\quad\hyperref[nt:Tn]{p.\,\pageref*{nt:Tn}}} \\
+$e_j(x), j$ & The pair $e$ transported for $j$ steps and arriving at $x$. & \mbox{\hyperref[sec:span]{\S\,\ref*{sec:span}}\quad\hyperref[nt:ej]{p.\,\pageref*{nt:ej}}} \\
+$V_x$ & Span of all $e_j(x)$. & \mbox{\hyperref[sec:span]{\S\,\ref*{sec:span}}\quad\hyperref[nt:ej]{p.\,\pageref*{nt:ej}}} \\
+$\Omega$ & Points where $\dim V_x$ is largest. & \mbox{\hyperref[sec:span]{\S\,\ref*{sec:span}}\quad\hyperref[nt:Omega]{p.\,\pageref*{nt:Omega}}} \\
+$P_x$ & Orthogonal projection onto $V_x$. & \mbox{\hyperref[sec:span]{\S\,\ref*{sec:span}}\quad\hyperref[nt:Omega]{p.\,\pageref*{nt:Omega}}} \\
+$x_1,x_2,\varphi,J$ & Coordinates, function and nilpotent matrix in Remark \ref*{rem:drop}. & \mbox{\hyperref[sec:span]{\S\,\ref*{sec:span}}\quad\hyperref[n:r7]{p.\,\pageref*{n:r7}}} \\
+$y, z, i$ & Points of $M$ and integer indices, used locally in proofs. & \mbox{\hyperref[sec:base]{\S\,\ref*{sec:base}}\quad\hyperref[nt:leaves]{p.\,\pageref*{nt:leaves}}} \\
+$C^k$ & Maps with $k$ continuous derivatives. & \mbox{\hyperref[sec:base]{\S\,\ref*{sec:base}}\quad\hyperref[nt:leaves]{p.\,\pageref*{nt:leaves}}} \\
+$\dist$ & Riemannian distance. & \mbox{\hyperref[sec:base]{\S\,\ref*{sec:base}}\quad\hyperref[nt:leaves]{p.\,\pageref*{nt:leaves}}} \\
+$E^s, E^u$ & Stable and unstable tangent directions. & \mbox{\hyperref[sec:base]{\S\,\ref*{sec:base}}\quad\hyperref[nt:leaves]{p.\,\pageref*{nt:leaves}}} \\
+$W^s(x), W^u(x)$ & Stable and unstable leaves. & \mbox{\hyperref[sec:base]{\S\,\ref*{sec:base}}\quad\hyperref[nt:leaves]{p.\,\pageref*{nt:leaves}}} \\
+Plaque & Piece of a leaf of a fixed small size. & \mbox{\hyperref[sec:base]{\S\,\ref*{sec:base}}\quad\hyperref[nt:leaves]{p.\,\pageref*{nt:leaves}}} \\
+$q, p$ & Chosen periodic point in $\Omega$ and a multiple of its period. & \mbox{\hyperref[sec:base]{\S\,\ref*{sec:base}}\quad\hyperref[nt:q]{p.\,\pageref*{nt:q}}} \\
+$g$ & The iterate $f^p$, which fixes $q$. & \mbox{\hyperref[sec:base]{\S\,\ref*{sec:base}}\quad\hyperref[nt:q]{p.\,\pageref*{nt:q}}} \\
+$S(x), S_n(x)$ & Products of $T$ over $p$ and over $pn$ steps. & \mbox{\hyperref[sec:base]{\S\,\ref*{sec:base}}\quad\hyperref[nt:q]{p.\,\pageref*{nt:q}}} \\
+$a$ & Dimension of $E^s$. & \mbox{\hyperref[sec:base]{\S\,\ref*{sec:base}}\quad\hyperref[nt:chart]{p.\,\pageref*{nt:chart}}} \\
+$\mathbb B_r$ & Closed ball of radius $r$ about $0$ in $\RR^a$. & \mbox{\hyperref[sec:base]{\S\,\ref*{sec:base}}\quad\hyperref[nt:chart]{p.\,\pageref*{nt:chart}}} \\
+$\psi_x, \rho$ & Chart of the stable plaque at $x$ and the radius of its domain. & \mbox{\hyperref[sec:base]{\S\,\ref*{sec:base}}\quad\hyperref[nt:chart]{p.\,\pageref*{nt:chart}}} \\
+$\theta, G_x$ & Contraction rate of $g$ and the map $g$ in the charts, see (\ref*{eq:G}). & \mbox{\hyperref[sec:base]{\S\,\ref*{sec:base}}\quad\hyperref[nt:theta]{p.\,\pageref*{nt:theta}}} \\
+$O, O', y'$ & Open set, smaller ball and a point of $W^u(q)$ in the proof of Lemma \ref*{lem:dense}. & \mbox{\hyperref[sec:base]{\S\,\ref*{sec:base}}\quad\hyperref[nt:O]{p.\,\pageref*{nt:O}}} \\
+$D, D^j$ & Derivative and derivative of order $j$. & \mbox{\hyperref[sec:limits]{\S\,\ref*{sec:limits}}\quad\hyperref[nt:Dj]{p.\,\pageref*{nt:Dj}}} \\
+$\Lambda$ & Crossings of the two leaves of $q$. & \mbox{\hyperref[sec:base]{\S\,\ref*{sec:base}}\quad\hyperref[nt:Lambda]{p.\,\pageref*{nt:Lambda}}} \\
+$v^s, v^u$ & Transported pairs on the stable and unstable leaf of $q$. & \mbox{\hyperref[sec:limits]{\S\,\ref*{sec:limits}}\quad\hyperref[nt:vs]{p.\,\pageref*{nt:vs}}} \\
+$R(x)$ & The inverse of $S(x)$ after projection to $V_{gx}$. & \mbox{\hyperref[sec:limits]{\S\,\ref*{sec:limits}}\quad\hyperref[nt:R]{p.\,\pageref*{nt:R}}} \\
+$\eta$ & Bound slightly above one with $\eta\theta<1$. & \mbox{\hyperref[sec:limits]{\S\,\ref*{sec:limits}}\quad\hyperref[nt:R]{p.\,\pageref*{nt:R}}} \\
+$k, b, Q_i$ & Derivative order, number of windows and the windows. & \mbox{\hyperref[sec:bounds]{\S\,\ref*{sec:bounds}}\quad\hyperref[n:r9]{p.\,\pageref*{n:r9}}} \\
+$\pi, y_i$ & Polynomial of degree less than $k$ and sample points. & \mbox{\hyperref[sec:bounds]{\S\,\ref*{sec:bounds}}\quad\hyperref[n:r10]{p.\,\pageref*{n:r10}}} \\
+$Y_r$ & Compact part of $W^u(q)$ that meets all windows. & \mbox{\hyperref[sec:bounds]{\S\,\ref*{sec:bounds}}\quad\hyperref[nt:Yr]{p.\,\pageref*{nt:Yr}}} \\
+$u_x$ & The function $v^s$ in the chart at $x$. & \mbox{\hyperref[sec:bounds]{\S\,\ref*{sec:bounds}}\quad\hyperref[nt:Nk]{p.\,\pageref*{nt:Nk}}} \\
+$N(x), N_{k,r}(x)$ & The largest derivative of $u_x$ of order $k$ on $\mathbb B_r$. & \mbox{\hyperref[sec:bounds]{\S\,\ref*{sec:bounds}}\quad\hyperref[nt:Nk]{p.\,\pageref*{nt:Nk}}} \\
+$C, C_k, C_{k,r}$ & Constants that may change, with their dependence. & \mbox{\hyperref[sec:bounds]{\S\,\ref*{sec:bounds}}\quad\hyperref[n:r11]{p.\,\pageref*{n:r11}}} \\
+$K, L_x$ & Bound for $S(x)^{-1}$ and the map $S^{-1}$ in the chart at $x$. & \mbox{\hyperref[sec:bounds]{\S\,\ref*{sec:bounds}}\quad\hyperref[nt:K]{p.\,\pageref*{nt:K}}} \\
+$v$ & Continuous extension of $v^s$ and $v^u$ to $M$. & \mbox{\hyperref[sec:extend]{\S\,\ref*{sec:extend}}\quad\hyperref[nt:v]{p.\,\pageref*{nt:v}}} \\
+$k_0, \alpha$ & Desired order of smoothness and H\"older exponent in $(0,1)$. & \mbox{\hyperref[sec:extend]{\S\,\ref*{sec:extend}}\quad\hyperref[n:r12]{p.\,\pageref*{n:r12}}} \\
+\end{longtable}
+\endgroup
+\end{document}
