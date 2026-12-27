@@ -8,4 +8,4 @@ We prove that two C^∞ matrix cocycles over a topologically mixing C^∞ Anosov
 
 Paper: [smooth-matrix-cocycles-with-equal-periodic-data.pdf](smooth-matrix-cocycles-with-equal-periodic-data.pdf)
 
-DOI: [10.5281/zenodo.25674455](https://doi.org/10.5281/zenodo.25674455)
+DOI: [10.5281/zenodo.25677711](https://doi.org/10.5281/zenodo.25677711)
